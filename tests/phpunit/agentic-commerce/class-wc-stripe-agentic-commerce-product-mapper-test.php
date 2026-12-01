@@ -858,7 +858,7 @@ class WC_Stripe_Agentic_Commerce_Product_Mapper_Test extends WP_UnitTestCase {
 
 		// Clear product cache to reload review data.
 		clean_post_cache( $product->get_id() );
-		\WC_Comments::clear_transients( $product->get_id() );
+		wp_update_comment_count( $product->get_id() );
 		$product = wc_get_product( $product->get_id() );
 
 		$mapper = new \WC_Stripe_Agentic_Commerce_Product_Mapper();
@@ -897,7 +897,7 @@ class WC_Stripe_Agentic_Commerce_Product_Mapper_Test extends WP_UnitTestCase {
 
 		// Clear product cache to reload review data.
 		clean_post_cache( $product->get_id() );
-		\WC_Comments::clear_transients( $product->get_id() );
+		wp_update_comment_count( $product->get_id() );
 		$product = wc_get_product( $product->get_id() );
 
 		$mapper = new \WC_Stripe_Agentic_Commerce_Product_Mapper();
